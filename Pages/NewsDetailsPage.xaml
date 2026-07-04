@@ -5,17 +5,15 @@
              Title="News Details">
     <Border Padding="5"
             Margin="5">
-        <!--<ScrollView>-->
-            <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="20" VerticalOptions="Start">
-                <Image x:Name="ImgArticle" HeightRequest="200" Aspect="AspectFit" Source="world.png"/>
-                <Label x:Name="LblTitle" FontSize="Title"  HorizontalOptions="Center" Text="Title Should Be Here..."/>
-                <Border Padding="15, 10, 0, 0">
-                    <VerticalStackLayout>
-                        <Label x:Name="LblContent" FontSize="Medium" HorizontalOptions="Start" Text="Content Should Be Here..."/>
-                        <Label x:Name="LblUrl" HorizontalOptions="Center" Margin="0, 50, 0, 0"/>
-                    </VerticalStackLayout>
-                </Border>
-            </VerticalStackLayout>
-        <!--</ScrollView>-->
+        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="20" VerticalOptions="Start">
+            <Image x:Name="ImgArticle" HeightRequest="300" Aspect="AspectFit" Source="world.png"/>
+            <Label x:Name="LblTitle" FontSize="Title"  HorizontalOptions="Center" Text="Title Should Be Here..."/>
+            <Border Padding="15, 10, 0, 0">
+                <VerticalStackLayout>
+                    <Label x:Name="LblContent" FontSize="Medium" HorizontalOptions="Start" Text="Content Should Be Here..."/>
+                    <Label x:Name="LblUrl" HorizontalOptions="Center" Margin="0, 50, 0, 0"/>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
     </Border>
 </ContentPage>

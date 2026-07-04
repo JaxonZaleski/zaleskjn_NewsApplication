@@ -48,8 +48,8 @@
                     <Border Padding="5"
                             Margin="5">
                         <VerticalStackLayout Padding="10" Spacing="0" VerticalOptions="Center">
-                            <Image HeightRequest="200" Aspect="Fill" Source="{Binding Image}"/>
-                            <Label FontSize="Medium" Text="{Binding Title}"/>
+                            <Image HeightRequest="400" WidthRequest="650" Aspect="Fill" Source="{Binding Image}"/>
+                            <Label FontSize="Medium" HorizontalOptions="Center" Text="{Binding Title}"/>
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
