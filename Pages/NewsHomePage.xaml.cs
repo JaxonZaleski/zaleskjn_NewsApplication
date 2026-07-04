@@ -1,5 +1,6 @@
 using NewsApplication.Models;
 using NewsApplication.Services;
+using System.Diagnostics;
 
 namespace NewsApplication.Pages;
 
@@ -23,15 +24,20 @@ public partial class NewsHomePage : ContentPage
         InitializeComponent();
         ArticleList = new List<Article>();
         CvCategories.ItemsSource = CategoryList;
+
+        GetBreakingNews("World");
     }
-    private async Task GetBreakingNews(Category category)
+    private async Task GetBreakingNews(string category)
     {
         var apiService = new ApiService();
-        var newsResult = await apiService.GetNews(category.Name.ToLower());
+        var newsResult = await apiService.GetNews(category.ToLower());
+
+        ArticleList.Clear();
         foreach (var item in newsResult.Articles)
         {
             ArticleList.Add(item);
         }
+        CvNews.ItemsSource = null;
         CvNews.ItemsSource = ArticleList;
     }
 
@@ -40,12 +46,19 @@ public partial class NewsHomePage : ContentPage
         var selectedCategory = e.CurrentSelection.FirstOrDefault() as Category;
 
         if (selectedCategory == null) return;
-        await GetBreakingNews(selectedCategory);
 
+        await GetBreakingNews(selectedCategory.Name);
+        ((CollectionView)sender).SelectedItem = null;
     }
 
     async void ToDetailsPage(object sender, SelectionChangedEventArgs e)
     {
+        var selectedArticle = e.CurrentSelection.FirstOrDefault() as Article;
 
+        if (selectedArticle == null) return;
+        string title = selectedArticle.Title;
+
+        await Navigation.PushAsync(new NewsDetailsPage(selectedArticle));
+        ((CollectionView)sender).SelectedItem = null;
     }
 }
