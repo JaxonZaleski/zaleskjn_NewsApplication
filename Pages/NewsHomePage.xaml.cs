@@ -8,7 +8,7 @@ public partial class NewsHomePage : ContentPage
 {
     public List<Article> ArticleList;
     public List<Category> CategoryList = new List<Category>()
-    {
+    { 
         new Category(){Name = "World", ImageUrl = "world.png"},
         new Category(){Name = "Nation", ImageUrl = "nation.png"},
         new Category(){Name = "Business", ImageUrl = "business.png"},
