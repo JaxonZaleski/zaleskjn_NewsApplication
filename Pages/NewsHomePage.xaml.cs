@@ -7,7 +7,7 @@ namespace NewsApplication.Pages;
 
 public partial class NewsHomePage : ContentPage
 {
-    public List<Article> ArticleList;
+    public List<Article> ArticleList = new List<Article>();
     public List<Category> CategoryList = new List<Category>()
     { 
         new Category(){Name = "World", ImageUrl = "world.png"},
@@ -17,7 +17,7 @@ public partial class NewsHomePage : ContentPage
         new Category(){Name = "Entertainment", ImageUrl = "entertainment.png"},
         new Category(){Name = "Sports", ImageUrl = "sports.png"},
         new Category(){Name = "Science", ImageUrl = "science.png"},
-        new Category(){Name = "Health", ImageUrl ="health.png"},
+        new Category(){Name = "Health", ImageUrl = "health.png"},
     };
     public NewsHomePage()
     {
@@ -58,7 +58,7 @@ public partial class NewsHomePage : ContentPage
         if (selectedArticle == null) return;
         string title = selectedArticle.Title;
 
-        await Navigation.PushAsync(new NewsDetailsPage(selectedArticle));
+        await Navigation.PushAsync(new NewsDetailsPage(title, ArticleList));
         ((CollectionView)sender).SelectedItem = null;
     }
 }
